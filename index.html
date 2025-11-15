@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Profesional - Muhammad Rido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.7;
+            background: linear-gradient(to bottom, #a2d8f2 0%, #e6f9ff 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.7;
+            filter: blur(2px);
+            animation: float 35s ease-in-out infinite;
+        }
+
+        .cloud:before, .cloud:after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .c1 { width: 90px; height: 90px; top: 10%; left: 10%; }
+        .c1:before { width: 65px; height: 65px; top: -35px; left: 20px; }
+        .c1:after { width: 55px; height: 55px; top: -25px; right: 20px; }
+
+        .c2 { width: 120px; height: 120px; top: 25%; right: 10%; opacity: 0.6; }
+        .c2:before { width: 80px; height: 80px; top: -40px; left: 30px; }
+        .c2:after { width: 70px; height: 70px; top: -30px; right: 30px; }
+
+        .c3 { width: 70px; height: 70px; bottom: 15%; left: 20%; opacity: 0.5; }
+        .c3:before { width: 50px; height: 50px; top: -25px; left: 15px; }
+        .c3:after { width: 40px; height: 40px; top: -15px; right: 15px; }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-25px) translateX(15px); }
+            100% { transform: translateY(0) translateX(0); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px 50px;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            color: #0d47a1;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px rgba(255,255,255,0.7);
+        }
+
+        header p {
+            font-size: 1.5rem;
+            color: #1b5e20;
+            font-weight: 500;
+            text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+        }
+
+        section {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 40px;
+            color: #0d47a1;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 90px;
+            height: 6px;
+            background: linear-gradient(to right, #1e88e5, #4caf50);
+            margin: 10px auto;
+            border-radius: 3px;
+        }
+
+        .profile-card, .card {
+            background: white;
+            border-radius: 80px 80px 80px 80px / 100px 100px 100px 100px;
+            padding: 35px 45px;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12), 
+                        inset 0 2px 10px rgba(255,255,255,0.3),
+                        inset 0 -2px 10px rgba(0,0,0,0.05);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover, .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-item {
+            margin-bottom: 18px;
+            font-size: 1.15rem;
+        }
+
+        .info-item strong {
+            color: #0d47a1;
+            font-weight: 600;
+            width: 160px;
+            display: inline-block;
+        }
+
+        .info-item a {
+            color: #1e88e5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .info-item a:hover {
+            text-decoration: underline;
+        }
+
+        .skills-container, .experience-container, .education-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .skill-box, .exp-box, .edu-box {
+            flex: 1;
+            min-width: 280px;
+            border-top: none;
+            padding: 30px;
+            border-radius: 80px 80px 80px 80px / 100px 100px 100px 100px;
+            background: white;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .skill-box h3, .exp-box h3, .edu-box h3 {
+            color: #0d47a1;
+            margin-bottom: 18px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .skill-list, .exp-list, .edu-list {
+            list-style-type: none;
+        }
+
+        .skill-list li, .exp-list li, .edu-list li {
+            padding: 10px 0;
+            font-size: 1.1rem;
+            text-align: center;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .skill-list li::before {
+            content: '☁️';
+            position: absolute;
+            left: 0;
+            top: 5px;
+        }
+
+        .exp-list li::before, .edu-list li::before {
+            content: '📅';
+            position: absolute;
+            left: 0;
+            top: 5px;
+        }
+
+        .download-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(to right, #1e88e5, #4caf50);
+            color: white;
+            padding: 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 30px auto;
+            width: 250px;
+            box-shadow: 0 5px 15px rgba(30, 136, 229, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: #0d47a1;
+            font-weight: 500;
+            border-top: 2px solid rgba(255,255,255,0.4);
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            header p { font-size: 1.2rem; }
+            .profile-card, .card { padding: 25px; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Awan besar animasi -->
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+
+    <header>
+        <h1>Muhammad Rido Makmuri Muflih</h1>
+        <p>Desainer Grafis | Kolaborator Profesional</p>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2 class="section-title">Profil</h2>
+            <div class="profile-card">
+                <div class="info-item"><strong>Nama:</strong> Muhammad Rido Makmuri Muflih</div>
+                <div class="info-item"><strong>Alamat:</strong> Bekasi, Pejuang, Kaveling Bahagia Indah</div>
+                <div class="info-item"><strong>Telepon:</strong> <a href="tel:0895326186234">0895-3261-86234</a></div>
+                <div class="info-item"><strong>Email:</strong> <a href="mailto:ridomakmuri.07@gmail.com">ridomakmuri.07@gmail.com</a></div>
+                <div class="info-item"><strong>Hobi:</strong> Renang & Gaming</div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Keahlian</h2>
+            <div class="skills-container">
+                <div class="skill-box">
+                    <h3>Hard Skills</h3>
+                    <ul class="skill-list">
+                        <li>Graphic Designer</li>
+                        <li>Bahasa Inggris (Pasif)</li>
+                        <li>Adobe Photoshop & Illustrator</li>
+                        <li>UI/UX Dasar</li>
+                    </ul>
+                </div>
+                <div class="skill-box">
+                    <h3>Soft Skills</h3>
+                    <ul class="skill-list">
+                        <li>Berfikir Kritis</li>
+                        <li>Kolaborasi yang Baik</li>
+                        <li>Komunikasi Efektif</li>
+                        <li>Manajemen Waktu</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Pengalaman</h2>
+            <div class="experience-container">
+                <div class="exp-box">
+                    <h3>Praktik Kerja Lapangan (PKL)</h3>
+                    <ul class="exp-list">
+                        <li>Century 21</li>
+                        <li>2022</li>
+                        <li>Berpartisipasi dalam kegiatan administrasi dan pelayanan pelanggan</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Pendidikan</h2>
+            <div class="education-container">
+                <div class="edu-box">
+                    <h3>SMK Galajuara</h3>
+                    <ul class="edu-list">
+                        <li>Keahlian: Rekayasa Perangkat Lunak</li>
+                        <li>2020 - 2023</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <a href="#" class="download-btn">Unduh CV</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Muhammad Rido Makmuri Muflih. Terbang tinggi seperti awan.</p>
+    </footer>
+
+    <script>
+        console.log("CV Berawan dengan informasi terbaru siap! PKL di Century 21 & SMK Galajuara.");
+    </script>
+</body>
+</html>
